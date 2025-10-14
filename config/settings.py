@@ -57,6 +57,7 @@ elif DATABASE_URL.startswith('postgres'):
 
 INSTALLED_APPS = [
 	'django.contrib.admin',
+    'rooms',
 	'django.contrib.auth',
 	'django.contrib.contenttypes',
 	'django.contrib.sessions',
