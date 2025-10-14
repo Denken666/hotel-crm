@@ -2,18 +2,26 @@ from django.db import models
 
 class Room(models.Model):
     class Status(models.TextChoices):
-        AVAILABLE = 'available', 'Available'
-        OCCUPIED = 'occupied', 'Occupied'
-        RESERVED = 'reserved', 'Reserved'
-        MAINTENANCE = 'maintenance', 'Maintenance'
+        AVAILABLE = 'доступна', 'Доступна'
+        OCCUPIED = 'занята', 'Занята'
+        RESERVED = 'забронирована', 'Забронирована'
+        MAINTANCE = 'тех работа', 'Тех работа'
+
+    class Type(models.TextChoices):
+        ECONOM = 'эконом', 'Эконом'
+        STANDART = 'стандарт', 'Стандарт'
+        BUISENESS = 'бизнес', 'Бизнес'
+        LUX = 'люкс', 'Люкс',
+        NONE = 'не определён', 'Не определён'
 
     number = models.PositiveIntegerField(unique=True, verbose_name="Номер комнаты")
-    room_type = models.CharField(max_length=50, verbose_name="Тип комнаты")
+    room_type = models.CharField(max_length=50, verbose_name="Тип комнаты", choices=Type.choices,
+        default=Type.NONE,)
     price_per_night = models.DecimalField(max_digits=10, decimal_places=2, verbose_name="Цена за ночь")
     status = models.CharField(
         max_length=20,
         choices=Status.choices,
-        default=Status.AVAILABLE,
+        default=Status.MAINTANCE,
         verbose_name="Статус"
     )
 
